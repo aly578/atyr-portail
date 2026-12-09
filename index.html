@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATYR · Espace campagnes</title>
+<meta name="robots" content="noindex">
+<style>
+html, body { margin: 0; height: 100%; background: #0B0910; }
+iframe { border: 0; width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+<script>
+  var base = 'https://script.google.com/macros/s/AKfycbyfSGlsf1x85ytpmTNon-Xn-e6XKg_6R7r9avePP2YMXJd6WBI8x3DyIGpl-KV2gjTEsQ/exec';
+  var sous = location.hostname.toLowerCase().split('.')[0];
+  var url = (sous === 'clients' || sous === 'www' || sous === 'atyr') ? base : base + '?l=' + encodeURIComponent(sous);
+  var f = document.createElement('iframe');
+  f.src = url;
+  f.title = 'ATYR · Espace campagnes';
+  f.setAttribute('allow', 'clipboard-write');
+  document.body.appendChild(f);
+</script>
+</body>
+</html>
