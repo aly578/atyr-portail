@@ -24,7 +24,7 @@
   try { if (l) localStorage.setItem('atyrClient', l); else l = localStorage.getItem('atyrClient') || ''; } catch (e) {}
   var EQ = p.has('equipe'); try { if (EQ) localStorage.setItem('atyrEquipe', '1'); else EQ = !l && localStorage.getItem('atyrEquipe') === '1'; } catch (e) {}
   if (p.has('sortir')) { EQ = false; try { localStorage.removeItem('atyrEquipe'); } catch (e) {} }
-  var url = EQ ? 'https://script.google.com/macros/s/AKfycbz4UBcpd7eU3ldXUESgrTGaUEDlyih6bGDAH5xLA7I6jqPsfd3mEro2e3gZecZXUio/exec?embed=1&go=clients' : BASE + (l ? '?l=' + encodeURIComponent(l) : '');
+  var url = EQ ? 'https://script.google.com/macros/s/AKfycbz4UBcpd7eU3ldXUESgrTGaUEDlyih6bGDAH5xLA7I6jqPsfd3mEro2e3gZecZXUio/exec?embed=1&go=clients'+(function(){try{var j=localStorage.getItem('atyrJeton');return j?'&jeton='+encodeURIComponent(j):'';}catch(e){return '';}})() : BASE + (l ? '?l=' + encodeURIComponent(l) : '');
   var m = { name: 'ATYR Clients', short_name: 'ATYR', start_url: location.origin + '/' + (EQ ? '?equipe=1' : l ? '?l=' + l : ''), scope: location.origin + '/', display: 'standalone', background_color: '#f6f1ea', theme_color: '#f6f1ea', lang: 'fr', icons: [192, 512].map(function (s) { return { src: location.origin + '/icons/atyr-' + s + '.png', sizes: s + 'x' + s, type: 'image/png' }; }) };
   document.getElementById('mf').href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
   var f = document.createElement('iframe');
@@ -35,6 +35,7 @@
   document.getElementById('fbl').href = url;
   setTimeout(function () { if (document.getElementById('sp').className !== 'off') document.getElementById('fb').style.display = 'block'; }, 8000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+  window.addEventListener('message',function(e){if(e.data&&e.data.atyrJeton){try{localStorage.setItem('atyrJeton',e.data.atyrJeton);}catch(x){}}});
 </script>
 </body>
 </html>
