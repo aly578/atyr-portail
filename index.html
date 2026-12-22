@@ -22,13 +22,16 @@
   var p = new URLSearchParams(location.search), sous = location.hostname.toLowerCase().split('.')[0];
   var l = (p.get('l') || ((sous === 'clients' || sous === 'www' || sous === 'atyr' || /github/.test(location.hostname)) ? '' : sous)).replace(/[^A-Za-z0-9-]/g, '');
   try { if (l) localStorage.setItem('atyrClient', l); else l = localStorage.getItem('atyrClient') || ''; } catch (e) {}
-  var url = BASE + (l ? '?l=' + encodeURIComponent(l) : '');
-  var m = { name: 'ATYR Clients', short_name: 'ATYR', start_url: location.origin + '/' + (l ? '?l=' + l : ''), scope: location.origin + '/', display: 'standalone', background_color: '#f6f1ea', theme_color: '#f6f1ea', lang: 'fr', icons: [192, 512].map(function (s) { return { src: location.origin + '/icons/atyr-' + s + '.png', sizes: s + 'x' + s, type: 'image/png' }; }) };
+  var EQ = p.has('equipe'); try { if (EQ) localStorage.setItem('atyrEquipe', '1'); else EQ = !l && localStorage.getItem('atyrEquipe') === '1'; } catch (e) {}
+  if (p.has('sortir')) { EQ = false; try { localStorage.removeItem('atyrEquipe'); } catch (e) {} }
+  var url = EQ ? 'https://script.google.com/macros/s/AKfycbz4UBcpd7eU3ldXUESgrTGaUEDlyih6bGDAH5xLA7I6jqPsfd3mEro2e3gZecZXUio/exec?embed=1&go=clients' : BASE + (l ? '?l=' + encodeURIComponent(l) : '');
+  var m = { name: 'ATYR Clients', short_name: 'ATYR', start_url: location.origin + '/' + (EQ ? '?equipe=1' : l ? '?l=' + l : ''), scope: location.origin + '/', display: 'standalone', background_color: '#f6f1ea', theme_color: '#f6f1ea', lang: 'fr', icons: [192, 512].map(function (s) { return { src: location.origin + '/icons/atyr-' + s + '.png', sizes: s + 'x' + s, type: 'image/png' }; }) };
   document.getElementById('mf').href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
   var f = document.createElement('iframe');
   f.src = url; f.title = 'ATYR · Espace campagnes'; f.setAttribute('allow', 'clipboard-write; fullscreen');
   f.onload = function () { document.getElementById('sp').className = 'off'; };
   document.body.appendChild(f);
+  if (!l && !EQ) { var a = document.createElement('a'); a.id = 'eq'; a.href = '/?equipe=1'; a.textContent = 'Équipe ATYR'; document.body.appendChild(a); }
   document.getElementById('fbl').href = url;
   setTimeout(function () { if (document.getElementById('sp').className !== 'off') document.getElementById('fb').style.display = 'block'; }, 8000);
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');

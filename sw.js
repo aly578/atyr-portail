@@ -1,5 +1,5 @@
 // Service worker minimal : garde la coquille de l'appli en cache pour un démarrage instantané.
-const C='atyr-app-v6',SHELL=['/','/manifest.webmanifest','/icons/atyr-192.png','/icons/atyr-512.png'];
+const C='atyr-app-v96',SHELL=['/','/manifest.webmanifest','/icons/atyr-192.png','/icons/atyr-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(SHELL)));self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))));self.clients.claim()});
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(u.origin!==location.origin)return;
