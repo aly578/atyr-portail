@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ATYR · Espace campagnes</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#f6f1ea">
+<meta name="theme-color" content="#453272">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="ATYR">
@@ -31,7 +32,7 @@
   var liste = function () { return ESPACE + '?p=equipeclients&jeton=' + encodeURIComponent(jeton()); };
   var login = function () { return OUTIL + '?embed=1&go=clients'; };
   var url = EQ ? (jeton() ? liste() : login()) : BASE + (c ? '?l=' + encodeURIComponent(c) : '');
-    var m = { name: 'ATYR Clients', short_name: 'ATYR', start_url: location.origin + '/' + (EQ ? '?equipe=1' : c ? '?l=' + c : ''), scope: location.origin + '/', display: 'standalone', background_color: '#f6f1ea', theme_color: '#f6f1ea', lang: 'fr', icons: [192, 512].map(function (s) { return { src: location.origin + '/icons/atyr-' + s + '.png', sizes: s + 'x' + s, type: 'image/png' }; }) };
+    var m = { name: 'ATYR Clients', short_name: 'ATYR', start_url: location.origin + '/' + (EQ ? '?equipe=1' : c ? '?l=' + c : ''), scope: location.origin + '/', display: 'standalone', background_color: '#f6f1ea', theme_color: '#453272', lang: 'fr', icons: [192, 512].map(function (s) { return { src: location.origin + '/icons/atyr-' + s + '.png', sizes: s + 'x' + s, type: 'image/png' }; }) };
   document.getElementById('mf').href = URL.createObjectURL(new Blob([JSON.stringify(m)], { type: 'application/manifest+json' }));
   var sp = document.getElementById('sp');
   var f = document.createElement('iframe');
@@ -41,7 +42,7 @@
   f.src = url; document.body.appendChild(f);
   var pill = document.createElement('a'); pill.id = 'eq';
   if (!c && !EQ) { pill.href = '/?equipe=1'; pill.textContent = 'Équipe ATYR'; document.body.appendChild(pill); }
-  else if (EQ) { pill.href = '#'; pill.textContent = '‹ Clients'; pill.style.display = 'none'; pill.style.left = '14px'; pill.style.right = 'auto';
+  else if (EQ) { pill.href = '#'; pill.textContent = '‹ Clients'; pill.style.display = 'none';
     pill.onclick = function (e) { e.preventDefault(); pill.style.display = 'none'; aller(jeton() ? liste() : login()); }; document.body.appendChild(pill); }
   document.getElementById('fbl').href = url;
   if (!EQ) setTimeout(function () { if (sp.className !== 'off') document.getElementById('fb').style.display = 'block'; }, 15000);
